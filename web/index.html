@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pothole Detection Map</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBpLK-EVRE6bGwTm4trmwtGV6er5GaS1Ew"></script>
+</head>
+<body>
+
+<h2>🚧 Live Pothole Map</h2>
+<div id="map" style="height:500px;"></div>
+
+<script>
+let previousCount = 0;
+
+async function loadMap() {
+    const res = await fetch("http://127.0.0.1:5000/potholes");
+    const data = await res.json();
+
+    const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 14,
+        center: data.length > 0 
+            ? { lat: data[0].lat, lng: data[0].lon }
+            : { lat: 26.9, lng: 75.8 }
+    });
+
+    data.forEach(p => {
+        new google.maps.Marker({
+            position: { lat: p.lat, lng: p.lon },
+            map: map,
+            title: "Pothole ID: " + p.id
+        });
+    });
+
+    if (data.length > previousCount) {
+        showAlert("⚠️ New pothole detected!");
+    }
+
+    previousCount = data.length;
+}
+
+function showAlert(message) {
+    const alertBox = document.createElement("div");
+    alertBox.innerText = message;
+
+    alertBox.style.position = "fixed";
+    alertBox.style.top = "20px";
+    alertBox.style.right = "20px";
+    alertBox.style.background = "red";
+    alertBox.style.color = "white";
+    alertBox.style.padding = "10px";
+    alertBox.style.borderRadius = "5px";
+
+    document.body.appendChild(alertBox);
+
+    setTimeout(() => {
+        alertBox.remove();
+    }, 3000);
+}
+
+setInterval(loadMap, 3000);
+loadMap();
+</script>
+
+</body>
+</html>
