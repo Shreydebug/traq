@@ -1,5 +1,11 @@
 # 🚧 Traq — AI-Powered Pothole Detection & Mapping System
 
+## Project scope and technical questions
+
+Independent undergraduate project exploring video-based road damage detection. The prototype combines object detection, temporal tracking and an API-driven visualization pipeline. It is not a validated road-survey system or a deployed service.
+
+Key questions for further evaluation include detection precision and recall on held-out footage, tracking consistency across occlusion and camera motion, and inference throughput on specified hardware. Simulated coordinates demonstrate the mapping workflow only; they do not establish geolocation accuracy. Dataset provenance, training configuration and quantitative evaluation results should be documented before making performance claims.
+
 > An AI-based computer vision system that detects potholes from road footage, tracks individual potholes across video frames, assigns simulated geographic coordinates, and sends detection data to a live web dashboard.
 
 ---
